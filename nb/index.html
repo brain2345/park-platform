@@ -2320,30 +2320,44 @@ const houses = [
   { id:61, parkId:'xiqing', name:'802', building:'西青园办公楼', area:224.74, floor:'8F', room:'802室', type:'单间', tag:'写字楼', condition:'精装', status:'可租', img:'https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/xiqing/room02.jpg' },
   { id:62, parkId:'xiqing', name:'4F工位', building:'西青园办公楼', area:'—', floor:'4F', room:'工位', type:'工位', tag:'共享办公', condition:'精装', status:'可租', note:'4层共享工位，灵活按个租赁', customPrice:'300元/月/工位', img:'https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/xiqing/coworking.jpg' },
 
-  // === 津南园（海棠科创园，按楼层排序；2026-11-19 依最新入驻示意图刷新：新增9间/校正2间状态） ===
-  { id:110, parkId:'jinnan', name:'713', building:'海棠科创园', area:111.6, floor:'7F', room:'13号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true },
-  { id:89, parkId:'jinnan', name:'714', building:'海棠科创园', area:206.82, floor:'7F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, video:'videos/jinnan/jinnan_714.mp4', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_04.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_05.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_06.jpg'] },
-  { id:112, parkId:'jinnan', name:'715', building:'海棠科创园', area:111.6, floor:'7F', room:'15号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
-  { id:113, parkId:'jinnan', name:'813', building:'海棠科创园', area:111.6, floor:'8F', room:'13号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
-  { id:111, parkId:'jinnan', name:'815', building:'海棠科创园', area:111.6, floor:'8F', room:'15号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true },
+  // === 津南园（海棠科创园，按楼层排序；2026-11-30 依孙工最新照片清单刷新）===
+  //   本批：隐藏8间(移末尾"已隐藏"块)、新增2间(716/1314)、补图5间、标注隔断情况(layout)
+  // 7F
+  { id:89, parkId:'jinnan', name:'714', building:'海棠科创园', area:206.82, floor:'7F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', layout:'无隔断', video:'videos/jinnan/jinnan_714.mp4', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_04.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_05.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_06.jpg'] },
+  { id:121, parkId:'jinnan', name:'716', building:'海棠科创园', area:204.34, floor:'7F', room:'16号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
+  // 8F
+  { id:113, parkId:'jinnan', name:'813', building:'海棠科创园', area:111.6, floor:'8F', room:'13号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', layout:'无隔断', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_04.jpg'] },
+  // 10F
   { id:64, parkId:'jinnan', name:'1012', building:'海棠科创园', area:204.34, floor:'10F', room:'12号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1012_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1012_02.jpg'] },
-  { id:114, parkId:'jinnan', name:'1013', building:'海棠科创园', area:111.6, floor:'10F', room:'13号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
   { id:91, parkId:'jinnan', name:'1014', building:'海棠科创园', area:206.82, floor:'10F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_04.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_05.png','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_06.png'] },
   { id:65, parkId:'jinnan', name:'1016', building:'海棠科创园', area:204.34, floor:'10F', room:'16号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
+  // 11F
   { id:66, parkId:'jinnan', name:'1114', building:'海棠科创园', area:206.82, floor:'11F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1114_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1114_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1114_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1114_04.jpg'] },
-  { id:115, parkId:'jinnan', name:'1214', building:'海棠科创园', area:206.82, floor:'12F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
-  { id:116, parkId:'jinnan', name:'1215', building:'海棠科创园', area:111.6, floor:'12F', room:'15号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
-  { id:117, parkId:'jinnan', name:'1216', building:'海棠科创园', area:204.34, floor:'12F', room:'16号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
-  { id:76, parkId:'jinnan', name:'1312', building:'海棠科创园', area:204.34, floor:'13F', room:'12号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
-  { id:118, parkId:'jinnan', name:'1313', building:'海棠科创园', area:111.6, floor:'13F', room:'13号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
-  { id:119, parkId:'jinnan', name:'1411', building:'海棠科创园', area:140.19, floor:'14F', room:'11号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
+  // 12F
+  { id:115, parkId:'jinnan', name:'1214', building:'海棠科创园', area:206.82, floor:'12F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', layout:'无隔断', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1214_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1214_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1214_03.jpg'] },
+  { id:116, parkId:'jinnan', name:'1215', building:'海棠科创园', area:111.6, floor:'12F', room:'15号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', layout:'带隔断·有吊顶', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_04.jpg'] },
+  // 13F
+  { id:76, parkId:'jinnan', name:'1312', building:'海棠科创园', area:204.34, floor:'13F', room:'12号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1312_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1312_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1312_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1312_04.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1312_05.jpg'] },
+  { id:122, parkId:'jinnan', name:'1314', building:'海棠科创园', area:204.34, floor:'13F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_04.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_05.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_06.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_07.jpg'] },
+  // 14F
   { id:68, parkId:'jinnan', name:'1412', building:'海棠科创园', area:204.34, floor:'14F', room:'12号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1412_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1412_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1412_03.jpg'] },
-  { id:120, parkId:'jinnan', name:'1413', building:'海棠科创园', area:111.6, floor:'14F', room:'13号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
+  { id:123, parkId:'jinnan', name:'1512', building:'海棠科创园', area:204.34, floor:'15F', room:'12号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
+  // 16F
   { id:87, parkId:'jinnan', name:'1616', building:'海棠科创园', area:204.34, floor:'16F', room:'16号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1616_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1616_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1616_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1616_04.jpg'] },
+  // 18F
   { id:70, parkId:'jinnan', name:'1812', building:'海棠科创园', area:204.34, floor:'18F', room:'12号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1812_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1812_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1812_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1812_04.jpg'] },
   { id:71, parkId:'jinnan', name:'1814', building:'海棠科创园', area:206.82, floor:'18F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1814_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1814_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1814_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1814_04.jpg'] },
-  { id:90, parkId:'jinnan', name:'1815', building:'海棠科创园', area:111.6, floor:'18F', room:'15号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1815_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1815_02.jpg'] },
   { id:72, parkId:'jinnan', name:'1816', building:'海棠科创园', area:204.34, floor:'18F', room:'16号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1816_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1816_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1816_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1816_04.jpg'] },
+  // ===== 已隐藏房源（2026-11-30 孙工清单：以下9间从访客端撤下；数据保留，需要时把整行去掉行首 // 即可恢复）=====
+  // { id:110, parkId:'jinnan', name:'713', building:'海棠科创园', area:111.6, floor:'7F', room:'13号', status:'可租', divider:true },
+  // { id:112, parkId:'jinnan', name:'715', building:'海棠科创园', area:111.6, floor:'7F', room:'15号', status:'可租' },
+  // { id:111, parkId:'jinnan', name:'815', building:'海棠科创园', area:111.6, floor:'8F', room:'15号', status:'可租', divider:true },
+  // { id:114, parkId:'jinnan', name:'1013', building:'海棠科创园', area:111.6, floor:'10F', room:'13号', status:'可租' },
+  // { id:117, parkId:'jinnan', name:'1216', building:'海棠科创园', area:204.34, floor:'12F', room:'16号', status:'可租' },
+  // { id:118, parkId:'jinnan', name:'1313', building:'海棠科创园', area:111.6, floor:'13F', room:'13号', status:'可租' },
+  // { id:119, parkId:'jinnan', name:'1411', building:'海棠科创园', area:140.19, floor:'14F', room:'11号', status:'可租' },
+  // { id:120, parkId:'jinnan', name:'1413', building:'海棠科创园', area:111.6, floor:'14F', room:'13号', status:'可租' },
+  // { id:90, parkId:'jinnan', name:'1815', building:'海棠科创园', area:111.6, floor:'18F', room:'15号', status:'可租' },
 
   // === 南开园（启航大厦） ===
   { id:77, parkId:'nankai', name:'801-803', building:'启航大厦', area:180, floor:'8F', room:'801-803', type:'分割间', tag:'写字楼', condition:'精装', status:'可租' },
@@ -2582,7 +2596,7 @@ function renderHouseCard(h) {
         <div class="house-tags">
           <span class="h-tag h-tag-blue">${h.customPrice ? h.customPrice : (typeof h.area === 'number' ? h.area+'m²' : '面积待确认')}</span>
           <span class="h-tag ${isOccupied ? 'h-tag-gray' : (h.condition==='精装'?'h-tag-green':'h-tag-gray')}">${h.condition}</span>
-          ${h.divider ? '<span class="h-tag h-tag-purple">带隔断</span>' : ''}
+          ${h.layout ? `<span class="h-tag" style="background:#eef4ff;color:#1a6fd4">${h.layout}</span>` : (h.divider ? '<span class="h-tag h-tag-purple">带隔断</span>' : '')}
           <span class="h-tag ${statusBadge(h.status)}">${h.status}</span>
         </div>
         ${isOccupied ? companyHTML : `
@@ -4172,6 +4186,7 @@ function openHouseDetail(houseId) {
         <div style="background:#f8f9fc;border-radius:10px;padding:10px;text-align:center"><div style="font-size:15px;font-weight:600">${h.condition}</div><div style="font-size:11px;color:#999">装修</div></div>
         <div style="background:#f8f9fc;border-radius:10px;padding:10px;text-align:center"><div style="font-size:15px;font-weight:600;color:${h.status==='可租'?'#27ae60':h.status.includes('意向')?'#e67e22':'#1a6fd4'}">${h.status}</div><div style="font-size:11px;color:#999">状态</div></div>
       </div>
+      ${(h.layout || h.divider) ? `<div style="margin-top:10px;padding:9px 12px;background:#f0f7ff;border:1px solid #c5daf5;border-radius:8px;font-size:12px;color:#3a4a6b">&#127970; 空间情况：${h.layout || '带隔断'}</div>` : ''}
       ${noteHTML}
       ${facHTML}
     </div>
