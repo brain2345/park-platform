@@ -4295,12 +4295,12 @@ function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
     { n: '第2年', rate: plan.rates[1] },
     { n: '第3年', rate: plan.rates[2] }
   ];
-  // 先按年算好四组数（房租/物业/月费/年费），物业三年固定
+  // 先按年算好五组数（房租/物业/月费/物业年费/年费），物业三年固定
   const calc = years.map(function (y) {
     const rentMonth = (capArea * servRate * y.rate + excess * servRate) * daysPerMonth;
     const propMonth = area * propRate * daysPerMonth; // 全额、不打折、不参与减免
     const monthTotal = rentMonth + propMonth;
-    return { n: y.n, rate: Math.round(y.rate * 100), rent: rentMonth, prop: propMonth, month: monthTotal, year: monthTotal * 12 };
+    return { n: y.n, rate: Math.round(y.rate * 100), rent: rentMonth, prop: propMonth, propYear: propMonth * 12, month: monthTotal, year: monthTotal * 12 };
   });
   const cell = (cls, html) => '<div class="calc-sg-cell ' + cls + '">' + html + '</div>';
   // 表头：第一列空，后三列年份 + 房租缴纳比例
@@ -4317,7 +4317,10 @@ function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
   // 第3行：月费合计（含物业）—— 强调行
   grid += cell('lbl first', '月费合计<span class="sub">房租 + 物业费（含物业）</span>');
   calc.forEach(function (d) { grid += cell('val hi', fmt(d.month)); });
-  // 第4行：年费合计（含物业）—— 强调行
+  // 第4行：物业年费合计（物业费 / 月 × 12，三年相同、不减免）
+  grid += cell('lbl first', '物业年费合计<span class="sub">物业费 × 12（全额不减免）</span>');
+  calc.forEach(function (d) { grid += cell('val', fmt(d.propYear)); });
+  // 第5行：年费合计（含物业）—— 强调行
   grid += cell('lbl first', '年费合计<span class="sub">月费 × 12（含物业）</span>');
   calc.forEach(function (d) { grid += cell('val hi2', fmt(d.year)); });
   document.getElementById('calcSgGrid').innerHTML = grid;
