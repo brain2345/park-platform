@@ -317,6 +317,7 @@
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   .calc-result-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 13px; color: #555; }
   .calc-result-row.total { border-top: 1px dashed #e0e0e0; margin-top: 6px; padding-top: 10px; font-size: 16px; font-weight: 700; color: #1a6fd4; }
+  .calc-result-row.grand { border-top: 1px dashed #e0e0e0; margin-top: 6px; padding-top: 10px; font-size: 15px; color: #1a6fd4; }
   .calc-result-val { font-weight: 600; color: #222; }
   .calc-result-total { font-size: 22px; font-weight: 800; color: #1a6fd4; }
   .calc-daily { text-align: right; font-size: 11px; color: #999; margin-top: 6px; }
@@ -1522,15 +1523,17 @@ function pushVisitorInfo(purpose) {
       <select class="calc-select" id="calcSg" onchange="calcFee()">
         <option value="no">未通过硕果计划（按原价）</option>
         <option value="yes">通过硕果计划（成果转化类）</option>
+        <option value="cxpt">通过硕果计划（创新平台类）</option>
       </select>
     </div>
     <div class="calc-result" id="calcResult">
       <div class="calc-result-row"><span>服务/房租</span><span class="calc-result-val" id="calcServFee">—</span></div>
       <div class="calc-result-row"><span>物业费</span><span class="calc-result-val" id="calcPropFee">—</span></div>
-      <div class="calc-result-row" id="calcHeatRow" style="display:none"><span>采暖费</span><span class="calc-result-val" id="calcHeatFee">—</span></div>
-      <div class="calc-result-row total"><span id="calcTotalLabel">预估月费（优惠后）</span><span class="calc-result-total" id="calcTotal">—</span></div>
+      <div class="calc-result-row total"><span id="calcTotalLabel">月费</span><span class="calc-result-total" id="calcTotal">—</span></div>
       <div class="calc-daily" id="calcDaily"></div>
-      <div class="calc-result-row" style="margin-top:4px;padding-top:4px;border-top:1px dashed #e0e0e0"><span><b>预估年费（优惠后）</b></span><span class="calc-result-total" id="calcYearTotal" style="font-size:20px">—</span></div>
+      <div class="calc-result-row"><span id="calcRentYearLabel">年费</span><span class="calc-result-val" id="calcRentYear">—</span></div>
+      <div class="calc-result-row" id="calcHeatRow" style="display:none"><span>采暖费</span><span class="calc-result-val" id="calcHeatFee">—</span></div>
+      <div class="calc-result-row grand"><span><b id="calcYearLabel">年费合计</b></span><span class="calc-result-total" id="calcYearTotal" style="font-size:20px">—</span></div>
       <div class="calc-standard-ref" id="calcStandard" style="display:none"></div>
     </div>
     <!-- 硕果计划（碳湾园）三年并列结果：仅当"通过硕果计划"时显示 -->
@@ -2314,8 +2317,6 @@ const houses = [
   // 7F
   { id:89, parkId:'jinnan', name:'714', building:'海棠科创园', area:206.82, floor:'7F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', layout:'无隔断', video:'videos/jinnan/jinnan_714.mp4', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_04.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_05.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_714_06.jpg'] },
   { id:121, parkId:'jinnan', name:'716', building:'海棠科创园', area:204.34, floor:'7F', room:'16号', type:'单间', tag:'写字楼', condition:'精装', status:'可租' },
-  // 8F
-  { id:113, parkId:'jinnan', name:'813', building:'海棠科创园', area:111.6, floor:'8F', room:'13号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', layout:'无隔断', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_04.jpg'] },
   // 10F
   { id:64, parkId:'jinnan', name:'1012', building:'海棠科创园', area:204.34, floor:'10F', room:'12号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1012_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1012_02.jpg'] },
   { id:91, parkId:'jinnan', name:'1014', building:'海棠科创园', area:206.82, floor:'10F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_04.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_05.png','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1014_06.png'] },
@@ -2324,7 +2325,6 @@ const houses = [
   { id:66, parkId:'jinnan', name:'1114', building:'海棠科创园', area:206.82, floor:'11F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1114_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1114_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1114_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1114_04.jpg'] },
   // 12F
   { id:115, parkId:'jinnan', name:'1214', building:'海棠科创园', area:206.82, floor:'12F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', layout:'无隔断', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1214_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1214_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1214_03.jpg'] },
-  { id:116, parkId:'jinnan', name:'1215', building:'海棠科创园', area:111.6, floor:'12F', room:'15号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', layout:'带隔断·有吊顶', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_04.jpg'] },
   // 13F
   { id:76, parkId:'jinnan', name:'1312', building:'海棠科创园', area:204.34, floor:'13F', room:'12号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1312_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1312_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1312_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1312_04.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1312_05.jpg'] },
   { id:122, parkId:'jinnan', name:'1314', building:'海棠科创园', area:204.34, floor:'13F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_04.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_05.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_06.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1314_07.jpg'] },
@@ -2337,11 +2337,14 @@ const houses = [
   { id:70, parkId:'jinnan', name:'1812', building:'海棠科创园', area:204.34, floor:'18F', room:'12号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1812_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1812_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1812_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1812_04.jpg'] },
   { id:71, parkId:'jinnan', name:'1814', building:'海棠科创园', area:206.82, floor:'18F', room:'14号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1814_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1814_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1814_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1814_04.jpg'] },
   { id:72, parkId:'jinnan', name:'1816', building:'海棠科创园', area:204.34, floor:'18F', room:'16号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', divider:true, imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1816_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1816_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1816_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1816_04.jpg'] },
-  // ===== 已隐藏房源（2026-11-30 孙工清单：以下9间从访客端撤下；数据保留，需要时把整行去掉行首 // 即可恢复）=====
+  // ===== 已隐藏房源（2026-11-30 孙工清单9间 + 2026-12-09 租出2间：813/1215；数据保留，需要时把整行去掉行首 // 即可恢复）=====
   // { id:110, parkId:'jinnan', name:'713', building:'海棠科创园', area:111.6, floor:'7F', room:'13号', status:'可租', divider:true },
   // { id:112, parkId:'jinnan', name:'715', building:'海棠科创园', area:111.6, floor:'7F', room:'15号', status:'可租' },
+  // 2026-12-09 租出隐藏
+  // { id:113, parkId:'jinnan', name:'813', building:'海棠科创园', area:111.6, floor:'8F', room:'13号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', layout:'无隔断', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_813_04.jpg'] },
   // { id:111, parkId:'jinnan', name:'815', building:'海棠科创园', area:111.6, floor:'8F', room:'15号', status:'可租', divider:true },
   // { id:114, parkId:'jinnan', name:'1013', building:'海棠科创园', area:111.6, floor:'10F', room:'13号', status:'可租' },
+  // { id:116, parkId:'jinnan', name:'1215', building:'海棠科创园', area:111.6, floor:'12F', room:'15号', type:'单间', tag:'写字楼', condition:'精装', status:'可租', layout:'带隔断·有吊顶', imgs:['https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_01.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_02.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_03.jpg','https://cdn.jsdelivr.net/gh/brain2345/park-platform@main/images/jinnan/jinnan_1215_04.jpg'] },
   // { id:117, parkId:'jinnan', name:'1216', building:'海棠科创园', area:204.34, floor:'12F', room:'16号', status:'可租' },
   // { id:118, parkId:'jinnan', name:'1313', building:'海棠科创园', area:111.6, floor:'13F', room:'13号', status:'可租' },
   // { id:119, parkId:'jinnan', name:'1411', building:'海棠科创园', area:140.19, floor:'14F', room:'11号', status:'可租' },
@@ -4265,15 +4268,21 @@ function setCalcArea(area) {
 // 房租：首层1.5 / 2-5层1.0 元/天/㎡，第1年缴20%、第2年30%、第3年50%；
 // 物业费 0.6 元/天/㎡（含能源费）全额缴纳、不减免；
 // 面积上限1000㎡，超出部分房租按原价(100%)全额缴纳。
-function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt) {
+function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
+  // 2026-12-11 新增创新平台类：上限3000㎡、第1/2/3年缴30%/50%/70%
+  var SG_PLANS = {
+    yes:  { name: '成果转化类', cap: 1000, rates: [0.2, 0.3, 0.5] },
+    cxpt: { name: '创新平台类', cap: 3000, rates: [0.3, 0.5, 0.7] }
+  };
+  var plan = SG_PLANS[planType] || SG_PLANS.yes;
   const servRate = isFloor1 ? (c.firstFloorServMin || 1.5) : c.servDay;
   const propRate = c.propDay; // 0.6
-  const capArea = Math.min(area, 1000);
-  const excess = Math.max(0, area - 1000);
+  const capArea = Math.min(area, plan.cap);
+  const excess = Math.max(0, area - plan.cap);
   const years = [
-    { n: '第1年', rate: 0.2 },
-    { n: '第2年', rate: 0.3 },
-    { n: '第3年', rate: 0.5 }
+    { n: '第1年', rate: plan.rates[0] },
+    { n: '第2年', rate: plan.rates[1] },
+    { n: '第3年', rate: plan.rates[2] }
   ];
   // 先按年算好四组数（房租/物业/月费/年费），物业三年固定
   const calc = years.map(function (y) {
@@ -4304,17 +4313,18 @@ function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt) {
 
   const floorTxt = isFloor1 ? '首层房租 1.5 元/天/㎡' : '2-5层房租 1.0 元/天/㎡';
   let note = '• 上表<b>月费 / 年费均已含物业费</b>（= 房租 + 物业费，物业费不打折、按全额计）<br>'
-    + '• ' + floorTxt + '，按年第1年缴 <b>20%</b>、第2年 <b>30%</b>、第3年 <b>50%</b><br>'
+    + '• ' + floorTxt + '，按年第1年缴 <b>' + Math.round(plan.rates[0]*100) + '%</b>、第2年 <b>'
+    + Math.round(plan.rates[1]*100) + '%</b>、第3年 <b>' + Math.round(plan.rates[2]*100) + '%</b><br>'
     + '• 物业费 <b>0.6 元/天/㎡（含能源费）全额缴纳、不参与减免</b><br>';
   if (excess > 0) {
-    note += '• 面积 ' + area + '㎡：前 1000㎡ 房租享政策价，超出 <b>' + excess + '㎡</b> 房租按原价全额缴纳<br>';
+    note += '• 面积 ' + area + '㎡：前 ' + plan.cap + '㎡ 房租享政策价，超出 <b>' + excess + '㎡</b> 房租按原价全额缴纳<br>';
   } else {
-    note += '• 成果转化类面积上限 1000㎡，当前 ' + area + '㎡ 全额享政策价<br>';
+    note += '• ' + plan.name + '面积上限 ' + plan.cap + '㎡，当前 ' + area + '㎡ 全额享政策价<br>';
   }
   note += '• 以上为<b>返还前实缴</b>，房租部分纳入年度考核按等级返还，详见下方「考核测算器」';
   document.getElementById('calcSgNote').innerHTML = note;
   const head = document.getElementById('calcSgHead');
-  if (head) head.innerHTML = '&#127806; 硕果计划（成果转化类 · ' + area + '㎡ · ' + (isFloor1 ? '首层' : '2-5层') + '）· 三年费用明细（含物业）';
+  if (head) head.innerHTML = '&#127806; 硕果计划（' + plan.name + ' · ' + area + '㎡ · ' + (isFloor1 ? '首层' : '2-5层') + '）· 三年费用明细（含物业）';
 }
 
 // 跳到碳湾园详情页的硕果计划政策区块（跨页：先开详情，再滚到政策锚点）
@@ -4402,14 +4412,15 @@ function calcFee() {
   // 通过硕果计划：房租逐年20%/30%/50%，物业0.6全额不减免，三年并列展示
   if (parkId === 'tanwan') {
     const sgSel = document.getElementById('calcSg');
-    const sgPassed = sgSel && sgSel.value === 'yes';
+    const sgVal = sgSel ? sgSel.value : 'no';
+    const sgPassed = sgVal === 'yes' || sgVal === 'cxpt';
     document.querySelectorAll('#calcQuickRow .calc-quick-chip').forEach(chip => {
       chip.classList.toggle('active', parseInt(chip.textContent) === area);
     });
 
     if (sgPassed) {
       // 通过硕果计划：三年并列（结果区显示 calcSgResult，普通结果区保持隐藏）
-      renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt);
+      renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, sgVal);
       if (sgResultEl) sgResultEl.style.display = 'block';
       resultEl.classList.remove('show');
       tipEl.style.display = 'none';
@@ -4426,9 +4437,12 @@ function calcFee() {
     document.getElementById('calcServFee').textContent = fmt(rentMonth) + '/月';
     document.getElementById('calcPropFee').textContent = fmt(propMonthTw) + '/月';
     document.getElementById('calcHeatRow').style.display = 'none';
-    document.getElementById('calcTotalLabel').textContent = '预估月费（原价）';
+    document.getElementById('calcTotalLabel').textContent = '月费（原价）';
     document.getElementById('calcTotal').textContent = fmt(totalTw) + '/月';
     document.getElementById('calcDaily').innerHTML = '折合约 <b>¥' + (totalTw/daysPerMonth).toFixed(0) + '/天</b>';
+    document.getElementById('calcRentYearLabel').textContent = '年费';
+    document.getElementById('calcRentYear').textContent = fmt(totalTw * 12) + '/年';
+    document.getElementById('calcYearLabel').innerHTML = '年费合计';
     document.getElementById('calcYearTotal').textContent = fmt(totalTw * 12) + '/年';
     resultEl.classList.add('show');
     tipEl.style.display = 'none';
@@ -4484,12 +4498,15 @@ function calcFee() {
     document.getElementById('calcPropFee').textContent = fmt(propMonth) + '/月';
     const heatRow = document.getElementById('calcHeatRow');
     if (parkId === 'jinnan') {
-      document.getElementById('calcHeatFee').textContent = '¥40/㎡/年（共' + fmt(area * 40) + '/年）';
+      document.getElementById('calcHeatFee').textContent = fmt(area * 40) + '/年';
       heatRow.style.display = 'flex';
     } else { heatRow.style.display = 'none'; }
-    document.getElementById('calcTotalLabel').textContent = '预估月费合计';
+    document.getElementById('calcTotalLabel').textContent = '月费';
     document.getElementById('calcTotal').textContent = fmt(minTotal) + '~' + fmt(maxTotal) + '/月';
     document.getElementById('calcDaily').innerHTML = '折合约 <b>¥' + minDaily.toFixed(1) + '~' + maxDaily.toFixed(1) + '/天</b>';
+    document.getElementById('calcRentYearLabel').textContent = '年费';
+    document.getElementById('calcRentYear').textContent = fmt(minTotal * 12) + '~' + fmt(maxTotal * 12) + '/年';
+    document.getElementById('calcYearLabel').innerHTML = '年费合计';
     document.getElementById('calcYearTotal').textContent = fmt(minYear) + '~' + fmt(maxYear) + '/年';
     stdEl.style.display = 'none';
     resultEl.classList.add('show');
@@ -4515,15 +4532,18 @@ function calcFee() {
   let heatYear = 0;
   if (parkId === 'jinnan') {
     heatYear = area * 40;
-    heatFeeEl.textContent = '¥40/㎡/年（共' + fmt(heatYear) + '/年）';
+    heatFeeEl.textContent = fmt(heatYear) + '/年';
     heatRow.style.display = 'flex';
   } else {
     heatRow.style.display = 'none';
   }
   
-  document.getElementById('calcTotalLabel').textContent = predictTag + (c.policy ? '预估月费（优惠后）' : '预估月费合计');
+  document.getElementById('calcTotalLabel').textContent = predictTag + '月费';
   document.getElementById('calcTotal').textContent = fmt(polTotal) + '/月';
   document.getElementById('calcDaily').innerHTML = predictTag + '折合约 <b>¥' + polDaily.toFixed(1) + '/天</b>';
+  document.getElementById('calcRentYearLabel').textContent = predictTag + '年费';
+  document.getElementById('calcRentYear').textContent = fmt(polTotal * 12) + '/年';
+  document.getElementById('calcYearLabel').innerHTML = predictTag + '年费合计';
   document.getElementById('calcYearTotal').textContent = fmt(polTotal * 12 + heatYear) + '/年';
   
   // 标准价参考（仅当有政策且与优惠价不同时显示）
