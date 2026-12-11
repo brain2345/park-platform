@@ -4315,13 +4315,13 @@ function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
   grid += cell('lbl first', '物业费 / 月<span class="sub">含能源费 · 全额不减免</span>');
   calc.forEach(function (d) { grid += cell('val', fmt(d.prop)); });
   // 第3行：月费合计（含物业）—— 强调行
-  grid += cell('lbl first', '月费合计<span class="sub">房租 + 物业费（含物业）</span>');
+  grid += cell('lbl first', '月费合计<span class="sub">房租 + 物业费</span>');
   calc.forEach(function (d) { grid += cell('val hi', fmt(d.month)); });
   // 第4行：物业年费合计（物业费 / 月 × 12，三年相同、不减免）
-  grid += cell('lbl first', '物业年费合计<span class="sub">物业费 × 12（全额不减免）</span>');
+  grid += cell('lbl first', '物业年费合计<span class="sub">物业费 × 12</span>');
   calc.forEach(function (d) { grid += cell('val', fmt(d.propYear)); });
   // 第5行：年费合计（含物业）—— 强调行
-  grid += cell('lbl first', '年费合计<span class="sub">月费 × 12（含物业）</span>');
+  grid += cell('lbl first', '年费合计<span class="sub">月费 × 12</span>');
   calc.forEach(function (d) { grid += cell('val hi2', fmt(d.year)); });
   document.getElementById('calcSgGrid').innerHTML = grid;
 
