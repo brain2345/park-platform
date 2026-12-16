@@ -1524,6 +1524,7 @@ function pushVisitorInfo(purpose) {
         <option value="no">未通过硕果计划（按原价）</option>
         <option value="yes">通过硕果计划（成果转化类）</option>
         <option value="cxpt">通过硕果计划（创新平台类）</option>
+        <option value="quality">通过硕果计划（成果转化类·高质量项目）</option>
       </select>
     </div>
     <div class="calc-result" id="calcResult">
@@ -4270,9 +4271,11 @@ function setCalcArea(area) {
 // 面积上限1000㎡，超出部分房租按原价(100%)全额缴纳。
 function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
   // 2026-12-11 新增创新平台类：上限3000㎡、第1/2/3年缴30%/50%/70%
+  // 2026-12-16 新增高质量项目：按成果转化比例20%/30%/50%，面积不设上限（领导口径：超出部分同样享受政策）
   var SG_PLANS = {
-    yes:  { name: '成果转化类', cap: 1000, rates: [0.2, 0.3, 0.5] },
-    cxpt: { name: '创新平台类', cap: 3000, rates: [0.3, 0.5, 0.7] }
+    yes:     { name: '成果转化类', cap: 1000, rates: [0.2, 0.3, 0.5] },
+    cxpt:    { name: '创新平台类', cap: 3000, rates: [0.3, 0.5, 0.7] },
+    quality: { name: '成果转化类·高质量项目', cap: Infinity, rates: [0.2, 0.3, 0.5] }
   };
   var plan = SG_PLANS[planType] || SG_PLANS.yes;
   const servRate = isFloor1 ? (c.firstFloorServMin || 1.5) : c.servDay;
@@ -4319,7 +4322,9 @@ function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
     + '• ' + floorTxt + '，按年第1年缴 <b>' + Math.round(plan.rates[0]*100) + '%</b>、第2年 <b>'
     + Math.round(plan.rates[1]*100) + '%</b>、第3年 <b>' + Math.round(plan.rates[2]*100) + '%</b><br>'
     + '• 物业费 <b>0.6 元/天/㎡（含能源费）全额缴纳、不参与减免</b><br>';
-  if (excess > 0) {
+  if (plan.cap === Infinity) {
+    note += '• 成果转化类且为高质量项目，当前 ' + area + '㎡ 房租全额享政策价<br>';
+  } else if (excess > 0) {
     note += '• 面积 ' + area + '㎡：前 ' + plan.cap + '㎡ 房租享政策价，超出 <b>' + excess + '㎡</b> 房租按原价全额缴纳<br>';
   } else {
     note += '• ' + plan.name + '面积上限 ' + plan.cap + '㎡，当前 ' + area + '㎡ 全额享政策价<br>';
@@ -4416,7 +4421,7 @@ function calcFee() {
   if (parkId === 'tanwan') {
     const sgSel = document.getElementById('calcSg');
     const sgVal = sgSel ? sgSel.value : 'no';
-    const sgPassed = sgVal === 'yes' || sgVal === 'cxpt';
+    const sgPassed = sgVal === 'yes' || sgVal === 'cxpt' || sgVal === 'quality';
     document.querySelectorAll('#calcQuickRow .calc-quick-chip').forEach(chip => {
       chip.classList.toggle('active', parseInt(chip.textContent) === area);
     });
