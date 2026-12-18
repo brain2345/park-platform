@@ -333,6 +333,8 @@
   .calc-sg-cell { background: #fff; padding: 7px 4px; text-align: center; font-size: 11px; line-height: 1.35; }
   .calc-sg-cell.hd { background: #eef4ff; font-weight: 700; color: #1a3a6b; font-size: 11px; }
   .calc-sg-cell.hd .rate { display: block; font-size: 9px; color: #e65100; font-weight: 700; margin-top: 1px; }
+  .calc-sg-cell.orig-rent { flex-direction: column; }
+  .calc-sg-cell.orig-rent .rate { display: block; font-size: 9px; color: #e65100; font-weight: 700; margin-top: 1px; text-align: center; }
   .calc-sg-cell.first { text-align: left; padding-left: 9px; position: sticky; left: 0; z-index: 3; }
   .calc-sg-cell.second { text-align: left; padding-left: 8px; position: sticky; left: 48px; z-index: 2; }
   .calc-sg-cell.third { position: sticky; left: 124px; z-index: 1; background: #fbfcff; display: flex; align-items: center; justify-content: center; }
@@ -737,6 +739,7 @@
      手机（<820px）完全保持原竖版体验；电脑打开时内容铺开成宽屏 */
   @media (min-width: 820px) {
     :root { --appw: 1000px; }
+    .sg-swipe-tip { display: none; }
     html { background: #e9ecf3; }
     body { box-shadow: 0 0 34px rgba(0,0,0,0.10); }
     .page { padding-bottom: 92px; }
@@ -4331,7 +4334,7 @@ function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
   const cell = (cls, html) => '<div class="calc-sg-cell ' + cls + '">' + html + '</div>';
   // 2026-12-17 改版：行头拆两列（年度费用分组 + 费用项），取消全部月度行
   // 表头：类别列 + 费用项列 + 各年份
-  let grid = cell('hd first', '类别') + cell('hd second', '费用项') + cell('hd third', '原价');
+  let grid = cell('hd first', '类别') + cell('hd second', '费用项') + cell('hd third', plan.fit ? '精装原价' : '原价');
   calc.forEach(function (d) {
     grid += cell('hd', d.n + '<span class="rate">' + (d.tag || ('房租交 ' + d.rate + '%')) + '</span>');
   });
@@ -4339,7 +4342,7 @@ function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
   grid += '<div class="calc-sg-cell lbl first grp" style="grid-row:span 4">年度费用</div>';
   // 第1行：房租 · 预缴（返还前实缴）
   grid += cell('lbl second', '房租 · 预缴<span class="sub">返还前实缴</span>');
-  grid += '<div class="calc-sg-cell val third" style="grid-row:span 2">' + fmt(origRentYear) + '</div>';
+  grid += '<div class="calc-sg-cell val third orig-rent" style="grid-row:span 2">' + fmt(origRentYear) + (plan.fit ? '<span class="rate">1.4元/㎡/天</span>' : '') + '</div>';
   calc.forEach(function (d) { grid += cell('val', fmt(d.rentYear)); });
   // 第2行：房租 · 最低（优秀全返后为0；原价期无返还，等于预缴）
   grid += cell('lbl second', '房租 · 最低<span class="sub">优秀全返</span>');
@@ -4355,7 +4358,7 @@ function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
   const gridEl = document.getElementById('calcSgGrid');
   gridEl.innerHTML = grid;
   gridEl.style.gridTemplateColumns = calc.length > 3
-    ? '48px 76px 76px repeat(' + calc.length + ', 88px)'
+    ? '48px 76px 76px repeat(' + calc.length + ', minmax(88px, 1fr))'
     : '48px 76px 76px repeat(' + calc.length + ', minmax(66px, 1fr))';
 
   const floorTxt = isFloor1 ? '首层房租 1.5 元/天/㎡' : '2-5层房租 1.0 元/天/㎡';
@@ -4375,7 +4378,7 @@ function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
     + '• 房租预缴为<b>返还前实缴</b>，详见下方「考核测算器」';
   document.getElementById('calcSgNote').innerHTML = note;
   const head = document.getElementById('calcSgHead');
-  if (head) head.innerHTML = '&#127806; 硕果计划（' + plan.name + ' · ' + area + '㎡ · ' + (isFloor1 ? '首层' : '2-5层') + '）· ' + (plan.fit ? '六年' : '三年') + '费用明细' + (plan.fit ? '<div style="font-size:10px;color:#999;font-weight:400;margin-top:2px">← 左右滑动查看6年 →</div>' : '');
+  if (head) head.innerHTML = '&#127806; 硕果计划（' + plan.name + ' · ' + area + '㎡ · ' + (isFloor1 ? '首层' : '2-5层') + '）· ' + (plan.fit ? '六年' : '三年') + '费用明细' + (plan.fit ? '<div class="sg-swipe-tip" style="font-size:10px;color:#999;font-weight:400;margin-top:2px">← 左右滑动查看6年 →</div>' : '');
 }
 
 // 跳到碳湾园详情页的硕果计划政策区块（跨页：先开详情，再滚到政策锚点）
