@@ -319,6 +319,7 @@
   .calc-result-row.total { border-top: 1px dashed #e0e0e0; margin-top: 6px; padding-top: 10px; font-size: 16px; font-weight: 700; color: #1a6fd4; }
   .calc-result-row.grand { border-top: 1px dashed #e0e0e0; margin-top: 6px; padding-top: 10px; font-size: 15px; color: #1a6fd4; }
   .calc-result-val { font-weight: 600; color: #222; }
+  .calc-fee-unit { display: block; font-size: 10px; font-weight: 400; color: #999; margin-top: 1px; }
   .calc-result-total { font-size: 22px; font-weight: 800; color: #1a6fd4; }
   .calc-daily { text-align: right; font-size: 11px; color: #999; margin-top: 6px; }
   .calc-daily b { color: #1a6fd4; }
@@ -4447,6 +4448,7 @@ function calcFee() {
   const c = park.feeInfo.calc;
   const daysPerMonth = 365 / 12;
   const fmt = n => '¥' + Math.round(n).toLocaleString('zh-CN');
+  const fmtUnit = monthVal => Number((monthVal / area / daysPerMonth).toFixed(2)) + '元/㎡/天';
   const isPredict = false; // 2026-09-27 孙工确认：碳湾园价格已正式确定，不再加"预测"标注
   const predictTag = isPredict ? '【预测】' : '';
   
@@ -4548,8 +4550,8 @@ function calcFee() {
     let maxYear = maxTotal * 12 + heatYear;
     let minDaily = minTotal / daysPerMonth;
     let maxDaily = maxTotal / daysPerMonth;
-    document.getElementById('calcServFee').textContent = fmt(minServ) + '~' + fmt(maxServ) + '/月';
-    document.getElementById('calcPropFee').textContent = fmt(propMonth) + '/月';
+    document.getElementById('calcServFee').innerHTML = fmt(minServ) + '~' + fmt(maxServ) + '/月<span class="calc-fee-unit">' + fmtUnit(minServ) + ' ~ ' + fmtUnit(maxServ) + '</span>';
+    document.getElementById('calcPropFee').innerHTML = fmt(propMonth) + '/月<span class="calc-fee-unit">' + fmtUnit(propMonth) + '</span>';
     const heatRow = document.getElementById('calcHeatRow');
     if (parkId === 'jinnan') {
       document.getElementById('calcHeatFee').textContent = fmt(area * 40) + '/年';
@@ -4577,8 +4579,8 @@ function calcFee() {
   let polDaily = polTotal / daysPerMonth;
   
   // 显示：优惠价为主
-  document.getElementById('calcServFee').textContent = predictTag + fmt(polServMonth) + '/月';
-  document.getElementById('calcPropFee').textContent = fmt(propMonth) + '/月';
+  document.getElementById('calcServFee').innerHTML = predictTag + fmt(polServMonth) + '/月<span class="calc-fee-unit">' + fmtUnit(polServMonth) + '</span>';
+  document.getElementById('calcPropFee').innerHTML = fmt(propMonth) + '/月<span class="calc-fee-unit">' + fmtUnit(propMonth) + '</span>';
   
   // 采暖费（仅津南园：40元/㎡/年）
   const heatRow = document.getElementById('calcHeatRow');
