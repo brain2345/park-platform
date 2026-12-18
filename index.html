@@ -329,16 +329,22 @@
   /* 硕果计划（碳湾园）三年费用明细表：行=费用项，列=第1/2/3年 */
   .calc-sg-result { background: #fff; border-radius: 10px; padding: 14px; margin-top: 12px; border: 1px solid #d0ddf5; animation: fadeIn .3s ease-out; }
   .calc-sg-head { font-size: 12px; font-weight: 700; color: #1a6fd4; margin-bottom: 10px; text-align: center; }
-  .calc-sg-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 1px; background: #d7e3f7; border: 1px solid #d0ddf5; border-radius: 8px; overflow: hidden; }
+  .calc-sg-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 1px; background: #d7e3f7; border: 1px solid #d0ddf5; border-radius: 8px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
   .calc-sg-cell { background: #fff; padding: 7px 4px; text-align: center; font-size: 11px; line-height: 1.35; }
   .calc-sg-cell.hd { background: #eef4ff; font-weight: 700; color: #1a3a6b; font-size: 11px; }
   .calc-sg-cell.hd .rate { display: block; font-size: 9px; color: #e65100; font-weight: 700; margin-top: 1px; }
-  .calc-sg-cell.first { text-align: left; padding-left: 9px; }
+  .calc-sg-cell.first { text-align: left; padding-left: 9px; position: sticky; left: 0; z-index: 3; }
+  .calc-sg-cell.second { text-align: left; padding-left: 8px; position: sticky; left: 48px; z-index: 2; }
+  .calc-sg-cell.third { position: sticky; left: 124px; z-index: 1; background: #fbfcff; display: flex; align-items: center; justify-content: center; }
+  .calc-sg-cell.hd.third { background: #e8f0fe; }
+  .calc-sg-cell.grp { background: #eef4ff; color: #1a6fd4; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; letter-spacing: 2px; }
+  .calc-sg-cell.hd.second { background: #eef4ff; }
+  .calc-sg-cell.lbl.second { background: #f7faff; }
   .calc-sg-cell.lbl { background: #f7faff; color: #555; font-weight: 600; font-size: 10px; }
   .calc-sg-cell.lbl .sub { display: block; font-size: 9px; color: #999; font-weight: 400; margin-top: 1px; }
   .calc-sg-cell.val { font-weight: 700; color: #333; font-size: 11px; }
   .calc-sg-cell.val.hi { background: #eef6ff; color: #1a6fd4; font-size: 12px; font-weight: 800; }
-  .calc-sg-cell.val.hi2 { background: #fff7e6; color: #c47f00; font-size: 12px; font-weight: 800; }
+  .calc-sg-cell.val.hi2 { background: #fff7e6; color: #c47f00; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
   .calc-sg-note { font-size: 10px; color: #777; line-height: 1.75; margin-top: 10px; padding: 8px 10px; background: #fffbe6; border-radius: 6px; }
   .calc-sg-note b { color: #d48806; }
   .calc-sg-jump { width: 100%; margin-top: 10px; padding: 9px; background: #fff; border: 1px solid #1a6fd4; border-radius: 8px; color: #1a6fd4; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -1525,6 +1531,7 @@ function pushVisitorInfo(purpose) {
         <option value="yes">通过硕果计划（成果转化类）</option>
         <option value="cxpt">通过硕果计划（创新平台类）</option>
         <option value="quality">通过硕果计划（成果转化类·高质量项目）</option>
+        <option value="fit">通过硕果计划（成果转化类·精装版）</option>
       </select>
     </div>
     <div class="calc-result" id="calcResult">
@@ -1539,7 +1546,7 @@ function pushVisitorInfo(purpose) {
     </div>
     <!-- 硕果计划（碳湾园）三年并列结果：仅当"通过硕果计划"时显示 -->
     <div class="calc-sg-result" id="calcSgResult" style="display:none">
-      <div class="calc-sg-head" id="calcSgHead">&#127806; 硕果计划（成果转化类）· 三年费用明细（含物业）</div>
+      <div class="calc-sg-head" id="calcSgHead">&#127806; 硕果计划（成果转化类）· 三年费用明细</div>
       <div class="calc-sg-grid" id="calcSgGrid"></div>
       <div class="calc-sg-note" id="calcSgNote"></div>
       <button class="calc-sg-jump" onclick="jumpToSgPolicy()">&#128203; 想了解其他类别的面积上限 / 减免标准？→ 查看碳湾园政策</button>
@@ -4272,55 +4279,79 @@ function setCalcArea(area) {
 function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
   // 2026-12-11 新增创新平台类：上限3000㎡、第1/2/3年缴30%/50%/70%
   // 2026-12-16 新增高质量项目：按成果转化比例20%/30%/50%，面积不设上限（领导口径：超出部分同样享受政策）
+  // 2026-12-16 新增精装版：房租单价+0.4元/㎡/天，连交5年，第6年回归简装原价；加价随房租按20/30/50打折
   var SG_PLANS = {
     yes:     { name: '成果转化类', cap: 1000, rates: [0.2, 0.3, 0.5] },
     cxpt:    { name: '创新平台类', cap: 3000, rates: [0.3, 0.5, 0.7] },
-    quality: { name: '成果转化类·高质量项目', cap: Infinity, rates: [0.2, 0.3, 0.5] }
+    quality: { name: '成果转化类·高质量项目', cap: Infinity, rates: [0.2, 0.3, 0.5] },
+    fit:     { name: '成果转化类·精装版', cap: 1000, rates: [0.2, 0.3, 0.5], fit: true }
   };
   var plan = SG_PLANS[planType] || SG_PLANS.yes;
   const servRate = isFloor1 ? (c.firstFloorServMin || 1.5) : c.servDay;
   const propRate = c.propDay; // 0.6
   const capArea = Math.min(area, plan.cap);
   const excess = Math.max(0, area - plan.cap);
-  const years = [
-    { n: '第1年', rate: plan.rates[0] },
-    { n: '第2年', rate: plan.rates[1] },
-    { n: '第3年', rate: plan.rates[2] }
+  // 精装版：产权方装修单价+0.4元/㎡/天，连交5年，第6年回归简装原价；加价随房租一并打折
+  const years = plan.fit ? [
+    { n: '第1年', rate: plan.rates[0], fit: true },
+    { n: '第2年', rate: plan.rates[1], fit: true },
+    { n: '第3年', rate: plan.rates[2], fit: true },
+    { n: '第4年', rate: 1, fit: true, tag: '原价·含精装' },
+    { n: '第5年', rate: 1, fit: true, tag: '原价·含精装' },
+    { n: '第6年', rate: 1, fit: false, tag: '回归简装价' }
+  ] : [
+    { n: '第1年', rate: plan.rates[0], fit: false },
+    { n: '第2年', rate: plan.rates[1], fit: false },
+    { n: '第3年', rate: plan.rates[2], fit: false }
   ];
   // 先按年算好五组数（房租/物业/月费/物业年费/年费），物业三年固定
   const calc = years.map(function (y) {
-    const rentMonth = (capArea * servRate * y.rate + excess * servRate) * daysPerMonth;
+    const unitRate = servRate + (y.fit ? 0.4 : 0); // 精装版：简装单价 + 0.4 元加价
+    const rentMonth = (capArea * unitRate * y.rate + excess * unitRate) * daysPerMonth;
     const propMonth = area * propRate * daysPerMonth; // 全额、不打折、不参与减免
     const monthTotal = rentMonth + propMonth;
-    return { n: y.n, rate: Math.round(y.rate * 100), rent: rentMonth, prop: propMonth, propYear: propMonth * 12, month: monthTotal, year: monthTotal * 12 };
+    const rentYear = rentMonth * 12;
+    const rebate = y.rate < 1; // 政策期内才参与考核返还；精装版第4-6年为原价期，不返还
+    return { n: y.n, rate: Math.round(y.rate * 100), tag: y.tag, rebate: rebate, rent: rentMonth, prop: propMonth, propYear: propMonth * 12, rentYear: rentYear, month: monthTotal, year: monthTotal * 12, yearMin: rebate ? propMonth * 12 : (rentMonth + propMonth) * 12, yearMax: (rentMonth + propMonth) * 12 };
   });
+  // 原价：房租不打折、无返还；精装版按含 0.4 元加价的单价
+  const origRentYear = area * (servRate + (plan.fit ? 0.4 : 0)) * daysPerMonth * 12;
+  const origPropYear = area * propRate * daysPerMonth * 12;
   const cell = (cls, html) => '<div class="calc-sg-cell ' + cls + '">' + html + '</div>';
-  // 表头：第一列空，后三列年份 + 房租缴纳比例
-  let grid = cell('hd first', '费用项');
+  // 2026-12-17 改版：行头拆两列（年度费用分组 + 费用项），取消全部月度行
+  // 表头：类别列 + 费用项列 + 各年份
+  let grid = cell('hd first', '类别') + cell('hd second', '费用项') + cell('hd third', '原价');
   calc.forEach(function (d) {
-    grid += cell('hd', d.n + '<span class="rate">房租交 ' + d.rate + '%</span>');
+    grid += cell('hd', d.n + '<span class="rate">' + (d.tag || ('房租交 ' + d.rate + '%')) + '</span>');
   });
-  // 第1行：房租 / 月（逐年变）
-  grid += cell('lbl first', '房租 / 月');
-  calc.forEach(function (d) { grid += cell('val', fmt(d.rent)); });
-  // 第2行：物业费 / 月（含能源费，全额不减免；三年相同）
-  grid += cell('lbl first', '物业费 / 月<span class="sub">含能源费 · 全额不减免</span>');
-  calc.forEach(function (d) { grid += cell('val', fmt(d.prop)); });
-  // 第3行：月费合计（含物业）—— 强调行
-  grid += cell('lbl first', '月费合计<span class="sub">房租 + 物业费</span>');
-  calc.forEach(function (d) { grid += cell('val hi', fmt(d.month)); });
-  // 第4行：物业年费合计（物业费 / 月 × 12，三年相同、不减免）
-  grid += cell('lbl first', '物业年费合计<span class="sub">物业费 × 12</span>');
+  // 分组列：年度费用，跨全部数据行
+  grid += '<div class="calc-sg-cell lbl first grp" style="grid-row:span 4">年度费用</div>';
+  // 第1行：房租 · 预缴（返还前实缴）
+  grid += cell('lbl second', '房租 · 预缴<span class="sub">返还前实缴</span>');
+  grid += '<div class="calc-sg-cell val third" style="grid-row:span 2">' + fmt(origRentYear) + '</div>';
+  calc.forEach(function (d) { grid += cell('val', fmt(d.rentYear)); });
+  // 第2行：房租 · 最低（优秀全返后为0；原价期无返还，等于预缴）
+  grid += cell('lbl second', '房租 · 最低<span class="sub">优秀全返</span>');
+  calc.forEach(function (d) { grid += cell('val', fmt(d.rebate ? 0 : d.rentYear)); });
+  // 第3行：物业费（固定、全额，不参与减免）
+  grid += cell('lbl second', '物业费<span class="sub">固定 · 全额</span>');
+  grid += cell('val third', fmt(origPropYear));
   calc.forEach(function (d) { grid += cell('val', fmt(d.propYear)); });
-  // 第5行：年费合计（含物业）—— 强调行
-  grid += cell('lbl first', '年费合计<span class="sub">月费 × 12</span>');
-  calc.forEach(function (d) { grid += cell('val hi2', fmt(d.year)); });
-  document.getElementById('calcSgGrid').innerHTML = grid;
+  // 第4行：合计范围 = 房租最低 + 物业费 ~ 房租预缴 + 物业费
+  grid += cell('lbl second', '合计<span class="sub">最低+物业 ~ 预缴+物业</span>');
+  grid += cell('val hi2 third', fmt(origRentYear + origPropYear));
+  calc.forEach(function (d) { grid += cell('val hi2', d.rebate ? (fmt(d.yearMin) + ' ~ ' + fmt(d.yearMax)) : fmt(d.yearMax)); });
+  const gridEl = document.getElementById('calcSgGrid');
+  gridEl.innerHTML = grid;
+  gridEl.style.gridTemplateColumns = calc.length > 3
+    ? '48px 76px 76px repeat(' + calc.length + ', 88px)'
+    : '48px 76px 76px repeat(' + calc.length + ', minmax(66px, 1fr))';
 
   const floorTxt = isFloor1 ? '首层房租 1.5 元/天/㎡' : '2-5层房租 1.0 元/天/㎡';
-  let note = '• 上表<b>月费 / 年费均已含物业费</b>（= 房租 + 物业费，物业费不打折、按全额计）<br>'
+  let note = '• 上表<b>均为年度费用</b>（房租 + 物业费，物业费不打折、按全额计）<br>'
     + '• ' + floorTxt + '，按年第1年缴 <b>' + Math.round(plan.rates[0]*100) + '%</b>、第2年 <b>'
     + Math.round(plan.rates[1]*100) + '%</b>、第3年 <b>' + Math.round(plan.rates[2]*100) + '%</b><br>'
+    + (plan.fit ? '• 精装房房租单价 <b>+0.4 元/天/㎡</b>（产权方装修），随房租按上述比例减免，连交 <b>5 年</b>；第4-5年按原价、第6年回归简装原价<br>' : '')
     + '• 物业费 <b>0.6 元/天/㎡（含能源费）全额缴纳、不参与减免</b><br>';
   if (plan.cap === Infinity) {
     note += '• 成果转化类且为高质量项目，当前 ' + area + '㎡ 房租全额享政策价<br>';
@@ -4329,10 +4360,11 @@ function renderCalcSgResult(area, isFloor1, c, daysPerMonth, fmt, planType) {
   } else {
     note += '• ' + plan.name + '面积上限 ' + plan.cap + '㎡，当前 ' + area + '㎡ 全额享政策价<br>';
   }
-  note += '• 以上为<b>返还前实缴</b>，房租部分纳入年度考核按等级返还，详见下方「考核测算器」';
+  note += '• 房租按<b>年度考核返还</b>（政策期内）：优秀（&ge;90分）全返→房租最低0元；不合格（&lt;60分）不返→房租为预缴全额；合计范围为「房租最低 + 物业费 ~ 房租预缴 + 物业费」；原价期年份不参与返还<br>'
+    + '• 房租预缴为<b>返还前实缴</b>，详见下方「考核测算器」';
   document.getElementById('calcSgNote').innerHTML = note;
   const head = document.getElementById('calcSgHead');
-  if (head) head.innerHTML = '&#127806; 硕果计划（' + plan.name + ' · ' + area + '㎡ · ' + (isFloor1 ? '首层' : '2-5层') + '）· 三年费用明细（含物业）';
+  if (head) head.innerHTML = '&#127806; 硕果计划（' + plan.name + ' · ' + area + '㎡ · ' + (isFloor1 ? '首层' : '2-5层') + '）· ' + (plan.fit ? '六年' : '三年') + '费用明细' + (plan.fit ? '<div style="font-size:10px;color:#999;font-weight:400;margin-top:2px">← 左右滑动查看6年 →</div>' : '');
 }
 
 // 跳到碳湾园详情页的硕果计划政策区块（跨页：先开详情，再滚到政策锚点）
@@ -4421,7 +4453,7 @@ function calcFee() {
   if (parkId === 'tanwan') {
     const sgSel = document.getElementById('calcSg');
     const sgVal = sgSel ? sgSel.value : 'no';
-    const sgPassed = sgVal === 'yes' || sgVal === 'cxpt' || sgVal === 'quality';
+    const sgPassed = sgVal === 'yes' || sgVal === 'cxpt' || sgVal === 'quality' || sgVal === 'fit';
     document.querySelectorAll('#calcQuickRow .calc-quick-chip').forEach(chip => {
       chip.classList.toggle('active', parseInt(chip.textContent) === area);
     });
